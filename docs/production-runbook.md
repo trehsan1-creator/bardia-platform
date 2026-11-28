@@ -18,9 +18,10 @@
 - [x] Public Auth signup is disabled; email sign-in is enabled; phone sign-in and auto-confirm are disabled.
 - [x] `bardia-api` Edge Function is active at version 4 with JWT verification disabled; it performs its own internal-secret verification.
 - [x] The separate `BARDIA_INTERNAL_API_SECRET` exists only as an encrypted Vercel production variable and a Supabase Edge Function secret.
-- [ ] Finish/confirm the Vercel Production deployment and smoke checks before describing the release as live.
+- [x] Vercel Production deployment `dpl_J5wsrb1VLX2KkrGMC2CGw1moiEA5` is `READY` and aliases include `https://bardia-platform.vercel.app` (commit `4fa139c3470e753d7dce95e68101d8e981268c8d`).
+- [ ] Verify the live HTTPS response and run interactive browser/mobile smoke tests; provider metadata confirms deployment readiness, but this workspace did not perform an external HTTP/browser check.
 - [ ] Create the owner account through `/admin/setup`; bootstrap is intentionally unused until the owner provides the one-time secret.
-- [ ] Run the production checklist below after deployment without placing real customer data in test orders.
+- [ ] Run the remaining production checklist below without placing real customer data in test orders.
 
 ## Required Vercel Production variables
 
