@@ -18,9 +18,11 @@
 - [x] Public Auth signup is disabled; email sign-in is enabled; phone sign-in and auto-confirm are disabled.
 - [x] `bardia-api` Edge Function is active at version 4 with JWT verification disabled; it performs its own internal-secret verification.
 - [x] The separate `BARDIA_INTERNAL_API_SECRET` exists only as an encrypted Vercel production variable and a Supabase Edge Function secret.
-- [x] Vercel Production deployment `dpl_J5wsrb1VLX2KkrGMC2CGw1moiEA5` is `READY` and aliases include `https://bardia-platform.vercel.app` (commit `4fa139c3470e753d7dce95e68101d8e981268c8d`).
-- [ ] Verify the live HTTPS response and run interactive browser/mobile smoke tests; provider metadata confirms deployment readiness, but this workspace did not perform an external HTTP/browser check.
-- [ ] Create the owner account through `/admin/setup`; bootstrap is intentionally unused until the owner provides the one-time secret.
+- [x] Vercel Production deployment `dpl_A26SEv7fFSoTDRinXWdzWEPFj5G5` is `READY` and promoted, with alias `https://bardia-platform.vercel.app` (commit `a9a0d267db81aa2d89bd5f226ab2d8e3608f617a`).
+- [x] Read-only live page fetch returned the home, catalog, album product detail, album sample, checkout, orders, account, admin login, and admin setup pages. `/api/admin/bootstrap` reports `available: true`; the manifest declares `fa-IR`/RTL, and the service worker source excludes API, admin, checkout, orders, and account routes from caching.
+- [x] Vercel `ADMIN_BOOTSTRAP_SECRET` and Supabase `BARDIA_ADMIN_BOOTSTRAP_SECRET` are configured with matching values. The one-time secret is not recorded in source control or this runbook.
+- [ ] Owner receives the one-time bootstrap secret through a private channel and creates the owner account through `/admin/setup`; the bootstrap endpoint remains available and no owner has been created.
+- [ ] Run interactive browser/mobile smoke tests. Live verification so far was read-only page fetching; no forms were submitted, no uploads were made, and no viewport-based test was run.
 - [ ] Run the remaining production checklist below without placing real customer data in test orders.
 
 ## Required Vercel Production variables
@@ -54,14 +56,17 @@ The Edge Function uses a synthetic, non-deliverable `@example.com` identity for 
 
 Use only synthetic data; do not upload personal/customer originals during launch checks.
 
-- [ ] Home page returns HTTP 200 and has `lang="fa"`, `dir="rtl"`, Persian content, and links to products, orders, account, and contact.
-- [ ] `/manifest.webmanifest`, PWA icons, and service worker return successfully. Confirm the worker does not cache `/api/`, auth, or storage objects.
-- [ ] Product list, print/board/album detail, and album sample load at mobile viewport widths 360–430 px.
+- [x] Read-only live page fetch returned the home page with Persian content; the exact document `lang`/`dir` attributes and header links still need browser verification.
+- [x] `/manifest.webmanifest` returned `fa-IR`/RTL metadata and `/sw.js` returned the public-shell worker; its code bypasses API, admin, checkout, orders, and account routes. PWA icon responses still need checking.
+- [x] Read-only live page fetch returned the product list, album detail, and album sample.
+- [ ] Verify print/board detail pages and layout/interactions at 360–430 px.
 - [ ] Invalid order submission is rejected; a synthetic valid request creates `received` + `pending`, with no price/payment success.
 - [ ] Upload authorization fails without the correct guest cookie; a synthetic image uploads directly to `customer-originals`, stays private, and can be read only with an admin signed URL.
-- [ ] `/admin/setup` is available only before bootstrap; after setup it is disabled. Invalid credentials and non-admin sessions cannot access admin routes.
+- [x] `/api/admin/bootstrap` reports `available: true` before owner setup.
+- [ ] After owner setup, verify setup is disabled and invalid credentials/non-admin sessions cannot access admin routes.
 - [ ] Owner can access admin orders, update the workflow, add an internal note, and reconcile payment only after an explicitly confirmed quote.
-- [ ] Vercel deployment reports Ready; check sanitized runtime/build logs for failures.
+- [x] Vercel deployment reports `READY` and promoted.
+- [ ] Review sanitized runtime/build logs for failures.
 
 Do not represent an unchecked item as verified. Avoid creating real customer records or deleting uploaded files during a smoke test; use a clearly synthetic record and follow an owner-approved retention process.
 
