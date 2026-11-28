@@ -58,8 +58,8 @@ Use only synthetic data; do not upload personal/customer originals during launch
 
 - [x] Read-only live page fetch returned the home page with Persian content; the exact document `lang`/`dir` attributes and header links still need browser verification.
 - [x] `/manifest.webmanifest` returned `fa-IR`/RTL metadata and `/sw.js` returned the public-shell worker; its code bypasses API, admin, checkout, orders, and account routes. PWA icon responses still need checking.
-- [x] Read-only live page fetch returned the product list, album detail, and album sample.
-- [ ] Verify print/board detail pages and layout/interactions at 360–430 px.
+- [x] Read-only live page fetch returned the product list and print, board, and album detail pages plus the album sample.
+- [ ] Verify page layout and interactions at 360–430 px.
 - [ ] Invalid order submission is rejected; a synthetic valid request creates `received` + `pending`, with no price/payment success.
 - [ ] Upload authorization fails without the correct guest cookie; a synthetic image uploads directly to `customer-originals`, stays private, and can be read only with an admin signed URL.
 - [x] `/api/admin/bootstrap` reports `available: true` before owner setup.
